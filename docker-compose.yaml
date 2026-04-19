@@ -1,0 +1,51 @@
+services:
+  reverse-proxy:
+    build:
+      context: reverse-proxy
+      args: # Define arguments in the docker-compose.override.yml
+        DOMAIN_NAME: ${DOMAIN_NAME}
+    restart: always
+    network_mode: host
+    environment: # Define environment variables in the docker-compose.override.yml file
+      EMAIL: ${EMAIL}
+    ports:
+      - 80:80
+      - 443:443
+    volumes:
+      - certs:/etc/letsencrypt
+
+  plex:
+    build: plex
+    restart: always
+    ports:
+      - 32400:32400
+    volumes:
+      - plex:/var/lib/plexmediaserver
+
+  mattermost:
+    build:
+      context: mattermost
+      args: # Define arguments in the docker-compose.override.yml file
+        db_user: mmuser
+        db_password: mostest
+    restart: always
+    ports:
+      - 8065:8065
+    volumes:
+      - mattermost:/opt/mattermost
+      - mattermost-db:/var/lib/postgresql
+
+  nextcloud:
+    image: nextcloud
+    restart: always
+    ports:
+      - 8080:80
+    volumes:
+      - nextcloud:/var/www/html
+
+volumes:
+  plex:
+  mattermost:
+  mattermost-db:
+  nextcloud:
+  certs:
