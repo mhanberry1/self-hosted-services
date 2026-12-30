@@ -14,6 +14,14 @@ services:
     volumes:
       - certs:/etc/letsencrypt
 
+  mozilla-vpn:
+    build: mozilla-vpn
+    cap_add:
+      - NET_ADMIN
+    environment: # Define environment variables in the docker-compose.override.yml file
+      USERNAME: ${USERNAME}
+      PASSWORD: ${PASSWORD}
+
   plex:
     build: plex
     restart: always

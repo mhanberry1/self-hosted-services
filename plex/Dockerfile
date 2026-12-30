@@ -7,7 +7,7 @@ run \
 
 # Install plex
 run \
-	wget https://downloads.plex.tv/plex-media-server-new/1.40.2.8395-c67dce28e/debian/plexmediaserver_1.40.2.8395-c67dce28e_amd64.deb && \
+	wget https://downloads.plex.tv/plex-media-server-new/1.43.6.11212-fa660d0cd/debian/plexmediaserver_1.43.6.11212-fa660d0cd_amd64.deb && \
 	dpkg -i *.deb
 
 # Configure environment
