@@ -25,10 +25,9 @@ services:
   plex:
     build: plex
     restart: always
-    ports:
-      - 32400:32400
+    network_mode: host
     volumes:
-      - plex:/var/lib/plexmediaserver
+      - plex:/home/plex
 
   mattermost:
     build:
